@@ -118,6 +118,8 @@ GoogleService-Info.plist
 firebase-debug.log
 firebase-debug.*.log
 .firebaserc
+firebase.json
+lib/firebase_options.dart
 
 # Sensitive/Environment files
 .env
