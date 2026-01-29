@@ -1,0 +1,127 @@
+-cliente (coleccion){ 
+    address(cadena)
+    createdAt(marca de tiempo)
+    email(cadena)
+    id(cadena)
+    locality(cadena)
+    name(cadena)
+    phone(cadena)
+
+    -bienes (coleccion){ 
+        descripcion(cadena)
+        direccion(cadena)
+        estado(cadena)
+        imagenUrl(cadena)
+        localidad(cadena)
+        localidadId(cadena)
+        serial(cadena)
+        tipoBienId(cadena)
+        tipoBienNombre(cadena)
+
+        -mantenimientos {
+            createdAt(marca de tiempo)
+            descripcion(cadena)
+            notificacionesActivas(booleano)
+            proximoMantenimiento(marca de tiempo)
+            tipo(cadena)
+            ultimoMantenimiento(marca de tiempo)
+        }
+    }
+
+    -factura (coleccion){
+        clienteId(cadena)
+        *extras(array) {
+            0(mapa)
+            name(cadena)
+            price(número)
+        }
+        facturado(booleano)
+        fechaEmision(marca de tiempo)
+        igtf(número)
+        iva(número)
+        moneda(cadena)
+        presupuestoId(cadena)
+        *servicios(array) {
+            0(mapa)
+            bienId(cadena)
+            currency(cadena)
+            description(cadena)
+            id(cadena)
+            name(cadena)
+            price(número)
+            serial(cadena)
+            serviceName(cadena)
+            uniqueId(cadena)
+        }
+        subtotal(número)
+        total(número)
+    }
+
+    -presupuesto (coleccion){
+        aprovacion(booleano)
+        *extras(array){
+            0(mapa)
+            name(cadena)
+            price(número)
+        }
+        facturado(booleano)
+        fechaCreacion(marca de tiempo)
+        fechaFacturacion(marca de tiempo)
+        igtf(número)
+        iva(número)
+        moneda(cadena)
+        *servicios(array){
+            0(mapa)
+            bienId(cadena)
+            currency(cadena)
+            description(cadena)
+            id(cadena)
+            localidad(cadena)
+            name(cadena)
+            price(número)
+            serial(cadena)
+            serviceName(cadena)
+            uniqueId(cadena)
+        }
+        subtotal(número)
+        terminado(booleano)
+        total(número)
+    }
+}
+
+-informes (coleccion) {
+    bienId(cadena)
+    clienteId(cadena)
+    descripcion(cadena)
+    fechaCreacion(marca de tiempo)
+    fechaServicio(marca de tiempo)
+    *imagenes(array){
+        0(cadena)
+    }
+    nombreBien(cadena)
+    presupuestoId(nulo)
+    servicioId(cadena)
+    tipoServicio(cadena)
+
+}
+
+-localidad (coleccion) {
+    estado(cadena)
+    nombre(cadena)
+    ubicacion(punto geográfico)
+}
+
+-tipo_bien (coleccion) {
+    nombre(cadena)
+}
+
+-tipo_servicio (coleccion) {
+    nombre(cadena)
+}
+
+-usuarios (coleccion) {
+    aprobado(booleano)
+    email(cadena)
+    nivel(número)
+    nombre(cadena)
+}

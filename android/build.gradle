@@ -1,0 +1,65 @@
+buildscript {
+    ext.kotlin_version = '2.1.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.10.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.google.gms:google-services:4.4.0'
+    }
+}
+
+// Disable Kotlin incremental compilation to avoid path conflicts
+subprojects {
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            incremental = false
+        }
+    }
+}
+
+
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.evaluationDependsOn(":app")
+
+    // Ensure library modules coming from pub cache have a namespace set (workaround
+    // for upstream plugins that don't declare `namespace` in their android/build.gradle).
+    // Use gradle.projectsEvaluated to run after all projects are configured but avoid
+    // calling afterEvaluate on the already-evaluated root project.
+    gradle.projectsEvaluated {
+        subprojects.each { prj ->
+            try {
+                def androidExt = prj.extensions.findByName('android')
+                if (androidExt != null) {
+                    if (!androidExt.hasProperty('namespace') || androidExt.namespace == null) {
+                        androidExt.namespace = "com.codigocorrecto.crud_firebase"
+                    }
+                    // Enable buildConfig for all subprojects to fix Firebase plugins
+                    if (!androidExt.hasProperty('buildFeatures')) {
+                        androidExt.buildFeatures = [:]
+                    }
+                    androidExt.buildFeatures.buildConfig = true
+                }
+            } catch (ignored) {
+                // ignore projects that don't expose an android extension
+            }
+        }
+    }
+}
+
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
