@@ -42,9 +42,6 @@ Las pequeñas y medianas empresas de servicios técnicos enfrentan desafíos sig
 
 ### Plataformas Soportadas
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
 
 ## 🚀 Características Destacadas
 
@@ -104,25 +101,9 @@ flutter pub get
 flutter run
 ```
 
-## 📱 Capturas de Pantalla
-
-<!-- Agrega capturas de pantalla aquí -->
-*Próximamente...*
-
 ## 👨‍💻 Autor
 
-**Josue Acosta**  
+**Samuel Acosta**  
 Ingeniero Informático | Desarrollador Full Stack
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/tu-perfil)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tu-usuario)
 
-## 📄 Licencia
-
-Este proyecto es de código abierto bajo la licencia MIT.
-
----
-
-<p align="center">
-  Desarrollado con ❤️ usando Flutter
-</p>
